@@ -1,0 +1,177 @@
+schema_id: 7a1f4157-c33f-451b-9e17-83020e19cf5d
+name: basic_example
+description: Basic Example Schema - Customer/Order/Products
+created_at: '2025-09-24T03:58:26.856451'
+updated_at: '2025-09-24T04:09:21.886315'
+processing_order:
+- table_1758686353489
+- table_1758686460235
+tables:
+- table_id: table_1758686353489
+  name: customer
+  description: customer
+  columns:
+  - column_id: col_1758686353490_0.24556966074240205
+    name: id
+    type: integer
+    description: Auto-generated primary key
+    nullable: false
+    mandatory: true
+    default_value: null
+    constraints:
+      primary_key: true
+      foreign_key: false
+      unique: true
+      not_null: true
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686362541
+    name: email
+    type: string
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686404674
+    name: first_name
+    type: string
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686417779
+    name: last_name
+    type: string
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  relationships:
+  - relationship_id: rel_1758686950956
+    name: ''
+    type: one-to-many
+    from_column_id: col_1758686353490_0.24556966074240205
+    to_table_id: table_1758686460235
+    to_column_id: col_1758686883492
+  constraints:
+    require_primary_key: false
+    allow_duplicates: true
+    unique_constraints: []
+- table_id: table_1758686460235
+  name: purchases
+  description: customer purchases
+  columns:
+  - column_id: col_1758686460236_0.66896925298059
+    name: id
+    type: integer
+    description: Auto-generated primary key
+    nullable: false
+    mandatory: true
+    default_value: null
+    constraints:
+      primary_key: true
+      foreign_key: false
+      unique: true
+      not_null: true
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686468473
+    name: product_name
+    type: string
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686501782
+    name: date
+    type: string
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686509903
+    name: amount
+    type: float
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  - column_id: col_1758686883492
+    name: customer
+    type: integer
+    description: ''
+    nullable: true
+    mandatory: false
+    default_value: null
+    constraints:
+      primary_key: false
+      foreign_key: false
+      unique: false
+      not_null: false
+      min_value: null
+      max_value: null
+      pattern: null
+      check_constraint: null
+  relationships: []
+  constraints:
+    require_primary_key: false
+    allow_duplicates: true
+    unique_constraints: []

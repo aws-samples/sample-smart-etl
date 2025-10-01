@@ -1,6 +1,6 @@
-# ANZ Prototyping Smartetl - GenAI ETL Code Generation System
+# ANZ AWS Prototyping Smart ETL - GenAI ETL Assisted and Tranformation Code Generation
 
-A comprehensive ETL (Extract, Transform, Load) code generation system that uses generative AI to automatically create pandas-based data transformation code. The system includes a modern React frontend, multiple microservices, and supports both local development with LocalStack and AWS cloud deployment.
+A comprehensive ETL (Extract, Transform, Load) code generation solution that uses generative AI to aid in data mappings and to automatically create pandas-based data transformation code. The system includes a modern React frontend, multiple microservices, and supports both local development with LocalStack and AWS cloud deployment.
 
 ## 📋 Prerequisites
 
@@ -101,6 +101,17 @@ The `start-local-dev.sh` script orchestrates all backend services:
 ./scripts/start-local-dev.sh --help
 ```
 
+#### Create Cognito User(s) in the User Pool
+
+Once the Infrastructure is deployed an Amazon Cognito User Pool namedd 'smartetlproto--user-pool' will exist, create a user so as you'll be able to login and utilize the front end UI.
+
+Make sure to enter a valid user name, email address (verify checkbox).
+
+#### Log into the Front End Website (UI)
+
+Obtain the CloudFrontUrl output from the deployed (CDK) SmartetlProto-FrontendStack stack.
+Use this URL to access the front end website and login with the user created in the previous step.
+
 #### Start Frontend Development Server
 
 ```bash
@@ -116,17 +127,20 @@ The frontend will be available at: http://localhost:5173
 ### 🔧 How Local Environment Mimics AWS Deployment
 
 #### Lambda Functions → Docker Containers
+
 - Each Lambda function (schema-definition, mappings, source-data, migrations) runs as a separate Docker container
 - Environment variables are passed through Docker Compose from the centralized `.env` file
 - Services communicate over the shared `etl-network` Docker network
 - FastAPI applications simulate AWS Lambda runtime environment
 
 #### ECS Services → Multi-Container Applications
+
 - Code generation services (orchestrator, API) run as ECS-like multi-container applications
 - Code execution services (executor, AI assistant) simulate isolated task execution
 - Resource limits and networking mirror ECS task configurations
 
 #### AWS Services → LocalStack
+
 - **DynamoDB**: Tables created and managed locally with persistence
 - **S3**: Buckets and objects stored locally with LocalStack
 - **IAM**: Basic authentication simulation
@@ -150,29 +164,34 @@ Root .env ──→ start-local-dev.sh ──→ Docker Compose ──→ Servic
 Once all services are running, you can access:
 
 ### 📋 Lambda Services
+
 - **Schema API**: http://localhost:8000
-- **Mappings API**: http://localhost:8003  
+- **Mappings API**: http://localhost:8003
 - **Source Data API**: http://localhost:8004
 - **Migrations API**: http://localhost:8005
 
 ### 🤖 Code Generation Services
+
 - **API Service**: http://localhost:8006
 - **Orchestrator**: http://localhost:8010
 - **API Documentation**: http://localhost:8006/docs
 - **Health Checks**: http://localhost:8006/health
 
 ### 🔧 Code Execution Services
+
 - **Execution API**: http://localhost:8007
 - **Pandas Executor**: http://localhost:8011
 - **AI Assistant**: http://localhost:8012
 - **API Documentation**: http://localhost:8007/docs
 
 ### 🏗️ Infrastructure
+
 - **LocalStack**: http://localhost:4566
 - **DynamoDB Admin**: http://localhost:8001
 - **S3 Browser**: http://localhost:8002
 
 ### 🖥️ Frontend
+
 - **Web Application**: http://localhost:5173
 
 ## 📊 Environment Variables Reference
@@ -180,6 +199,7 @@ Once all services are running, you can access:
 ### Root Environment Variables (`.env`)
 
 #### AWS Configuration
+
 ```bash
 AWS_REGION=us-east-1                    # AWS region for all services
 AWS_ACCESS_KEY_ID=test                  # LocalStack test credentials
@@ -188,6 +208,7 @@ AWS_ENDPOINT_URL=http://localstack:4566 # LocalStack endpoint (container network
 ```
 
 #### Application Resources
+
 ```bash
 ETL_BUCKET_NAME=smartetlproto-etlbucket           # S3 bucket for ETL data
 SCHEMA_BUCKET=smartetlproto-schemasbucket         # S3 bucket for schemas
@@ -197,6 +218,7 @@ EXECUTION_METADATA_TABLE=SmartetlProto-ExecutionMetadata # DynamoDB metadata
 ```
 
 #### Service Configuration
+
 ```bash
 STAGE=dev                              # Deployment stage
 BYPASS_AUTH=true                       # Skip authentication in development
@@ -242,6 +264,7 @@ environment:
 ### 🚨 No Hard-Coded Values
 
 The system correctly avoids hard-coded configurations:
+
 - All service endpoints use environment variables
 - AWS resource names are configurable
 - Port assignments are environment-controlled
@@ -252,38 +275,42 @@ The system correctly avoids hard-coded configurations:
 ### Common Issues
 
 1. **LocalStack Connection Errors**
+
    ```bash
    # Ensure LocalStack is running
    docker-compose ps
-   
+
    # Check LocalStack health
    curl http://localhost:4566/_localstack/health
    ```
 
 2. **Environment Variables Not Loading**
+
    ```bash
    # Verify .env file exists and is properly formatted
    cat .env
-   
+
    # Check if variables are being passed to containers
    docker-compose config
    ```
 
 3. **Service Startup Issues**
+
    ```bash
    # View service logs
    docker-compose logs [service-name]
-   
+
    # Rebuild specific service
    cd cdk/lib/[service-directory]
    docker-compose up -d --build
    ```
 
 4. **Frontend API Connection Issues**
+
    ```bash
    # Verify frontend environment
    cat website/.env.local
-   
+
    # Check if backend services are accessible
    curl http://localhost:8000/health
    ```
