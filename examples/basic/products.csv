@@ -1,0 +1,6 @@
+product_id,product_name,category,price,in_stock
+1,Widget A,Electronics,29.99,true
+2,Widget B,Electronics,49.99,true
+3,Widget C,Home,19.99,false
+4,Widget D,Electronics,39.99,true
+5,Widget E,Home,24.99,true

@@ -1,0 +1,308 @@
+/* Global responsive styles for the ETL Schema application */
+
+/* Ensure full viewport usage */
+html, body, #root {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* AppLayout responsive adjustments */
+.awsui-app-layout {
+  height: 100vh;
+}
+
+.awsui-app-layout__content {
+  padding: 0;
+  margin: 0;
+}
+
+/* Table responsive styles */
+.awsui-table {
+  width: 100%;
+  min-width: 100%;
+}
+
+.awsui-table__container {
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Responsive table columns */
+.awsui-table__cell {
+  padding: 12px 8px;
+  word-wrap: break-word;
+  max-width: 200px;
+}
+
+/* Header responsive adjustments */
+.awsui-header {
+  width: 100%;
+}
+
+/* SpaceBetween responsive behavior */
+.awsui-space-between {
+  width: 100%;
+}
+
+/* Alert responsive behavior */
+.awsui-alert {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Button responsive behavior */
+@media (max-width: 768px) {
+  .awsui-button-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .awsui-button-group .awsui-button {
+    width: 100%;
+  }
+  
+  .awsui-header__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .awsui-table__cell {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+}
+
+/* Tabs responsive behavior */
+.awsui-tabs {
+  width: 100%;
+}
+
+.awsui-tabs__content {
+  width: 100%;
+  padding: 0;
+}
+
+/* Box component responsive */
+.awsui-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Modal responsive behavior */
+@media (max-width: 768px) {
+  .awsui-modal {
+    margin: 10px;
+    max-width: calc(100vw - 20px);
+  }
+  
+  .awsui-form-field {
+    margin-bottom: 16px;
+  }
+}
+
+/* Ensure containers don't restrict width */
+.awsui-container {
+  max-width: none !important;
+  width: 100%;
+}
+
+/* Navigation responsive */
+@media (max-width: 1024px) {
+  .awsui-app-layout__navigation {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .awsui-app-layout__navigation.awsui-app-layout__navigation--open {
+    transform: translateX(0);
+  }
+}
+
+/* Utility classes for responsive design */
+.full-width {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.responsive-table {
+  width: 100%;
+  table-layout: auto;
+}
+
+.text-responsive {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Schema-specific responsive styles */
+.schema-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.schema-header {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .schema-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .schema-header .awsui-button {
+    width: 100%;
+  }
+}
+
+/* Fix for Cloudscape layout issues */
+.awsui-app-layout__content-wrapper {
+  width: 100%;
+  max-width: none;
+}
+
+.awsui-app-layout__main {
+  width: 100%;
+  max-width: none;
+}
+
+/* Badge responsive styles */
+.awsui-badge {
+  white-space: nowrap;
+}
+
+/* Link responsive styles */
+.awsui-link {
+  word-break: break-all;
+}
+
+/* ButtonDropdown responsive */
+@media (max-width: 480px) {
+  .awsui-button-dropdown__trigger {
+    min-width: 120px;
+  }
+}
+
+/* Fix for dropdown visibility in tables */
+.awsui-table .awsui-button-dropdown {
+  position: relative;
+  z-index: 1000;
+}
+
+.awsui-button-dropdown__dropdown {
+  z-index: 1001 !important;
+}
+
+/* Ensure table cells don't clip dropdowns */
+.awsui-table__cell {
+  overflow: visible !important;
+}
+
+.awsui-table__row {
+  overflow: visible !important;
+}
+
+/* Development info responsive */
+.dev-info {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .dev-info {
+    font-size: 12px;
+  }
+}
+
+/* Custom scrollbar styles for table columns */
+.table-columns-container {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 transparent;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.table-columns-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-columns-container::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb:hover {
+  background-color: #a1a5a9;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb:active {
+  background-color: #8a8f94;
+}
+
+/* React Flow node specific styles */
+.react-flow__node-tableNode {
+  overflow: visible !important;
+  pointer-events: auto !important;
+}
+
+.react-flow__node-tableNode .table-columns-container {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+}
+
+/* Force scrollbar to always be visible and more prominent */
+.table-columns-container::-webkit-scrollbar {
+  width: 12px !important;
+  background: #f1f1f1 !important;
+}
+
+.table-columns-container::-webkit-scrollbar-track {
+  background: #f1f1f1 !important;
+  border-radius: 6px !important;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb {
+  background-color: #888 !important;
+  border-radius: 6px !important;
+  border: 2px solid #f1f1f1 !important;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb:hover {
+  background-color: #555 !important;
+}
+
+.table-columns-container::-webkit-scrollbar-thumb:active {
+  background-color: #333 !important;
+}
+
+/* Firefox scrollbar styling */
+.table-columns-container {
+  scrollbar-width: auto !important;
+  scrollbar-color: #888 #f1f1f1 !important;
+}
+
+/* Print styles */
+@media print {
+  .awsui-app-layout__navigation,
+  .awsui-button,
+  .awsui-alert {
+    display: none !important;
+  }
+  
+  .awsui-table {
+    width: 100% !important;
+    font-size: 12px;
+  }
+}

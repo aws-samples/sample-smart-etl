@@ -1,0 +1,13 @@
+fastapi
+mangum
+uvicorn
+python-jose
+awslambdaric
+requests
+pyhumps
+pydantic
+boto3
+pymysql
+python-multipart  # For handling file uploads
+PyJWT  # For JWT token handling in suppliers.py
+PyYAML  # For YAML schema generation

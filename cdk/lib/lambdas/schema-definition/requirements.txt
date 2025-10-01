@@ -1,0 +1,14 @@
+fastapi
+mangum
+uvicorn
+python-jose
+awslambdaric
+requests
+pyhumps
+pydantic
+boto3
+botocore
+pymysql
+python-multipart
+PyJWT
+PyYAML

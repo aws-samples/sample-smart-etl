@@ -1,0 +1,10 @@
+# Orchestrator requirements for Agents as Tools ETL code generation
+strands-agents
+strands-agents-tools
+fastapi
+uvicorn[standard]
+pydantic
+boto3
+botocore
+httpx
+python-multipart

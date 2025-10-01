@@ -1,0 +1,6 @@
+customer_id,name,email,phone,created_date
+1,John Smith,john.smith@email.com,555-0101,2023-01-15
+2,Jane Doe,jane.doe@email.com,555-0102,2023-01-16
+3,Bob Johnson,bob.johnson@email.com,555-0103,2023-01-17
+4,Alice Brown,alice.brown@email.com,555-0104,2023-01-18
+5,Charlie Wilson,charlie.wilson@email.com,555-0105,2023-01-19

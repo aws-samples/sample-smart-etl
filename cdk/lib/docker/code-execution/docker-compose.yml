@@ -1,0 +1,138 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: code-execution-api
+    ports:
+      - "8007:8007"
+    environment:
+      # AWS Configuration (LocalStack)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_REGION=${AWS_REGION}
+      - LOCALSTACK_ENDPOINT=${AWS_ENDPOINT_URL}
+      - USE_LOCALSTACK=true
+      
+      # Environment Detection (enables local direct execution)
+      - ENVIRONMENT=local
+      - EXECUTION_MODE=direct
+      
+      # Infrastructure Resources
+      - S3_BUCKET=${ETL_BUCKET_NAME}
+      - CODE_GEN_BUCKET=${ETL_BUCKET_NAME}
+      - EXECUTION_TABLE=${CODE_EXECUTION_TABLE}
+      - CODE_GEN_TABLE=${CODE_GEN_TABLE}
+      - EXECUTION_METADATA_TABLE=${EXECUTION_METADATA_TABLE}
+      - SOURCE_DATA_TABLE=${SOURCE_DATA_TABLE}
+      
+      # Service Configuration
+      - API_PORT=8007
+      - EXECUTOR_PORT=8011
+      - AI_ASSISTANT_PORT=8012
+      
+      # Execution Configuration
+      - MAX_EXECUTION_TIME=${MAX_EXECUTION_TIME}
+      - DEFAULT_MEMORY_LIMIT_MB=${DEFAULT_MEMORY_LIMIT_MB}
+      - DEFAULT_CPU_CORES=${DEFAULT_CPU_CORES}
+    networks:
+      - etl-network
+    depends_on:
+      - executor
+      - ai-assistant
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  executor:
+    build:
+      context: .
+      dockerfile: executor/Dockerfile
+    container_name: pandas-executor
+    ports:
+      - "8011:8011"
+    environment:
+      # AWS Configuration (LocalStack)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_REGION=${AWS_REGION}
+      - LOCALSTACK_ENDPOINT=${AWS_ENDPOINT_URL}
+      - USE_LOCALSTACK=true
+      
+      # Environment Detection (enables local direct execution)
+      - ENVIRONMENT=local
+      - EXECUTION_MODE=direct
+      
+      # Infrastructure Resources
+      - S3_BUCKET=${ETL_BUCKET_NAME}
+      - CODE_GEN_BUCKET=${ETL_BUCKET_NAME}
+      - EXECUTION_TABLE=${CODE_EXECUTION_TABLE}
+      
+      # Execution Configuration
+      - EXECUTOR_PORT=8011
+      - MAX_MEMORY_MB=${MAX_MEMORY_MB}
+      - MAX_EXECUTION_TIME=${MAX_EXECUTION_TIME}
+      - TEMP_DIR=/tmp/executions
+    networks:
+      - etl-network
+    volumes:
+      - execution-temp:/tmp/executions
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8011/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  ai-assistant:
+    build:
+      context: .
+      dockerfile: ai-assistant/Dockerfile
+    container_name: execution-ai-assistant
+    ports:
+      - "8012:8012"
+    environment:
+      # AWS Configuration (LocalStack)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_REGION=${AWS_REGION}
+      - LOCALSTACK_ENDPOINT=${AWS_ENDPOINT_URL}
+      - USE_LOCALSTACK=true
+      
+      # Infrastructure Resources
+      - EXECUTION_TABLE=${CODE_EXECUTION_TABLE}
+      
+      # Model Configuration
+      - STRANDS_MODEL_ID=${STRANDS_MODEL_ID}
+      - STRANDS_REGION=${STRANDS_REGION}
+      - STRANDS_MAX_TOKENS=${BEDROCK_MAX_TOKENS}
+      
+      # Service Configuration
+      - AI_ASSISTANT_PORT=8012
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8012/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  execution-temp:
+    name: execution-temp
+
+networks:
+  etl-network:
+    name: etl-network
+    external: true

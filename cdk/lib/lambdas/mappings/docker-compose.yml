@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # Mappings API Service - connects to shared LocalStack infrastructure
+  mappings-api:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8003:8003"
+    environment:
+      # General Configuration
+      - STAGE=${STAGE}
+      - REGION=${REGION}
+      - USE_LOCALSTACK=true
+      
+      # AWS Configuration (LocalStack)
+      - AWS_REGION=${AWS_REGION}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN}
+      - AWS_ENDPOINT_URL=${AWS_ENDPOINT_URL}
+      - AWS_ENDPOINT_URL_DYNAMODB=${AWS_ENDPOINT_URL_DYNAMODB}
+      - AWS_ENDPOINT_URL_S3=${AWS_ENDPOINT_URL_S3}
+      
+      # Infrastructure Resources (CDK-aligned)
+      - ETL_BUCKET_NAME=${ETL_BUCKET_NAME}
+      - SCHEMA_BUCKET=${SCHEMA_BUCKET}
+      - MIGRATION_TABLE=${MIGRATION_TABLE}
+      - SCHEMA_TABLE=${SCHEMA_TABLE}
+      - MAPPING_JOBS_TABLE=${MAPPINGS_JOB_TABLE}
+      
+      # Bedrock/Strands Configuration (Real AWS - bypass LocalStack)
+      - BEDROCK_MODEL_ID=${BEDROCK_MODEL_ID}
+      - BEDROCK_REGION=${BEDROCK_REGION}
+      - BEDROCK_MAX_TOKENS=${BEDROCK_MAX_TOKENS}
+      - ENABLE_GENAI=${ENABLE_GENAI}
+      
+      # Authentication
+      - USER_POOL_ID=${USER_POOL_ID}
+      - CLIENT_ID=${CLIENT_ID}
+      - BYPASS_AUTH=${BYPASS_AUTH}
+      
+      # Frontend Configuration
+      - FRONTEND_URL=${FRONTEND_URL}
+      - FRONTEND_ORIGIN=${FRONTEND_ORIGIN}
+    volumes:
+      - .:/var/task
+      - /var/task/__pycache__
+    networks:
+      - etl-network  # Connect to shared infrastructure network
+    external_links:
+      - localstack:localstack
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/hello"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8003", "--reload"]
+
+# Use external shared network from root docker-compose
+networks:
+  etl-network:
+    external: true

@@ -1,0 +1,29 @@
+.dropdown-wrapper {
+  z-index: 99999 !important;
+  position: relative !important;
+}
+
+/* Global override for all table containers */
+.awsui-table-container,
+.awsui-table-wrapper,
+.awsui-table-body-cell,
+.awsui-table-row {
+  overflow: visible !important;
+}
+
+/* Cloudscape table specific overrides */
+[data-testid="table"],
+[data-testid="table"] > div,
+[data-testid="table"] table,
+[data-testid="table"] tbody,
+[data-testid="table"] tr,
+[data-testid="table"] td {
+  overflow: visible !important;
+}
+
+/* Button dropdown specific */
+[data-testid="button-dropdown"],
+[data-testid="button-dropdown"] > div {
+  z-index: 99999 !important;
+  position: relative !important;
+}

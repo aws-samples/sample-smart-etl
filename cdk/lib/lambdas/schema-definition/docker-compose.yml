@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Schema API Service - connects to shared LocalStack infrastructure
+  schema-api:
+    build:
+      context: .
+      target: development
+    ports:
+      - "8000:8000"
+    environment:
+      # General Configuration
+      - STAGE=${STAGE}
+      - REGION=${AWS_REGION}
+      
+      # AWS Configuration (LocalStack)
+      - AWS_REGION=${AWS_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_ENDPOINT_URL=${AWS_ENDPOINT_URL}
+      
+      # Infrastructure Resources (CDK-aligned)
+      - DYNAMODB_TABLE=${SCHEMA_TABLE}
+      - S3_BUCKET=${SCHEMA_BUCKET}
+      
+      # Authentication
+      - COGNITO_USER_POOL_ID=${COGNITO_USER_POOL_ID}
+      - COGNITO_IDENTITY_POOL_ID=${COGNITO_IDENTITY_POOL_ID}
+      - BYPASS_AUTH=${BYPASS_AUTH}
+      
+      # Frontend Configuration
+      - FRONTEND_URL=${FRONTEND_URL}
+    volumes:
+      - .:/var/task
+      - /var/task/__pycache__
+    networks:
+      - etl-network  # Connect to shared infrastructure network
+    external_links:
+      - localstack:localstack
+    restart: unless-stopped
+
+# Use external shared network from root docker-compose
+networks:
+  etl-network:
+    external: true

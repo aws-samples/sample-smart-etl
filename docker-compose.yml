@@ -1,0 +1,75 @@
+services:
+  # LocalStack - AWS Services Emulator (Community Edition)
+  localstack:
+    build:
+      context: ./localstack
+      dockerfile: Dockerfile
+    container_name: localstack-aws
+    ports:
+      - "4566:4566" # LocalStack Gateway
+      - "4510-4559:4510-4559" # External services ports
+    environment:
+      - SERVICES=iam,sts,s3,dynamodb,apigateway,sqs
+      - DEBUG=0
+      - PERSISTENCE=1
+      - LAMBDA_EXECUTOR=local
+      - LOCALSTACK_API_KEY=${LOCALSTACK_API_KEY}
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - HOST_TMP_FOLDER=${TMPDIR:-/tmp}/localstack
+      - DATA_DIR=/var/lib/localstack/data
+      # Fix presigned URLs for browser access
+      - LOCALSTACK_HOST=localhost.localstack.cloud
+    volumes:
+      - localstack-data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./localstack/init-aws.sh:/etc/localstack/init/ready.d/init-aws.sh
+      - ./localstack:/localstack-scripts
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+
+  # DynamoDB Admin - Web interface for DynamoDB
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin:latest
+    platform: linux/arm64
+    container_name: dynamodb-admin
+    ports:
+      - "8001:8001"
+    environment:
+      - DYNAMO_ENDPOINT=http://localstack:4566
+      - AWS_REGION=${AWS_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+    networks:
+      - etl-network
+    depends_on:
+      - localstack
+
+  # S3 Browser - Web interface for S3 buckets (lightweight alternative)
+  s3-browser:
+    image: nginx:alpine
+    platform: linux/arm64
+    container_name: s3-browser
+    ports:
+      - "8002:80"
+    volumes:
+      - ./tools/s3-browser.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - etl-network
+    depends_on:
+      - localstack
+
+volumes:
+  localstack-data:
+    name: etl-localstack-data
+
+networks:
+  etl-network:
+    driver: bridge
+    name: etl-network

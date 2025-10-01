@@ -1,0 +1,300 @@
+/**********************************************************************************************************************
+ *  Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.                                                *
+ *                                                                                                                    *
+ *  Licensed under the Amazon Software License (the "License"). You may not use this file except in compliance        *
+ *  with the License. A copy of the License is located at                                                             *
+ *                                                                                                                    *
+ *     https://aws.amazon.com/asl/                                                                                    *
+ *                                                                                                                    *
+ *  or in the "license" file accompanying this file. This file is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES *
+ *  OR CONDITIONS OF ANY KIND, express or implied. See the License for the specific language governing permissions    *
+ *  and limitations under the License.                                                                                *
+ **********************************************************************************************************************/
+
+/* Cloudscape-themed Auth Component styles */
+
+/* Container styles for the auth form */
+.auth-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f2f3f3; /* Cloudscape light gray background */
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 20px 20px;
+  z-index: 9999;
+}
+
+/* Card-like container for the auth form */
+.auth-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 32px 40px;
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+}
+
+/* Custom amplify vars to match Cloudscape UI */
+:root {
+  /* Headings */
+  --amplify-components-heading-color: #16191f;
+  --amplify-components-heading-1-font-size: 0px; /* Hide original text */
+  --amplify-components-heading-1-font-weight: 700;
+
+  /* Typography */
+  --amplify-fonts-default-variable: "Amazon Ember", "Helvetica Neue", Roboto,
+    Arial, sans-serif;
+  --amplify-fonts-default: "Amazon Ember", "Helvetica Neue", Roboto, Arial,
+    sans-serif;
+  --amplify-components-text-color: #16191f;
+
+  /* Colors */
+  --amplify-colors-brand-primary-10: #f1f8ff;
+  --amplify-colors-brand-primary-80: #0972d3;
+  --amplify-colors-brand-primary-90: #033160;
+  --amplify-colors-brand-primary-100: #0972d3;
+  --amplify-colors-background-primary: #ffffff;
+  --amplify-colors-background-secondary: #f2f3f3;
+
+  /* Input Fields */
+  --amplify-components-fieldcontrol-border-color: #7d8998;
+  --amplify-components-fieldcontrol-border-radius: 4px;
+  --amplify-components-fieldcontrol-focus-border-color: #0972d3;
+  --amplify-components-fieldcontrol-focus-box-shadow: 0 0 0 2px
+    rgba(9, 114, 211, 0.2);
+
+  /* Buttons */
+  --amplify-components-button-border-radius: 4px;
+  --amplify-components-button-primary-background-color: #0972d3;
+  --amplify-components-button-primary-hover-background-color: #033160;
+  --amplify-components-button-primary-width: 100%;
+}
+
+/* Override all relevant Amplify authenticator styles */
+[data-amplify-authenticator] {
+  --amplify-components-authenticator-router-background-color: transparent !important;
+  --amplify-components-authenticator-form-padding: 0 !important;
+  --amplify-components-authenticator-container-min-width: 100% !important;
+  --amplify-components-authenticator-container-max-width: 100% !important;
+
+  /* Font overrides */
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif !important;
+}
+
+/* Auth card styling - moved to single definition above */
+
+/* Completely override Amplify title */
+[data-amplify-authenticator] [data-amplify-router-content] {
+  position: relative;
+}
+
+[data-amplify-authenticator] [data-amplify-router-content]::before {
+  content: "Smartetl Prototype";
+  font-size: 20px;
+  font-weight: 700;
+  color: #16191f;
+  margin-bottom: 32px;
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Add the Vite logo */
+[data-amplify-authenticator] [data-amplify-router-content]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  background-image: url("/vite.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Hide the original heading */
+[data-amplify-authenticator] [data-amplify-heading] {
+  display: none !important;
+}
+
+/* Container and form styling */
+[data-amplify-form],
+[data-amplify-router],
+[data-amplify-router-content] {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+}
+
+[data-amplify-container] {
+  width: 100% !important;
+}
+
+/* Label styling */
+[data-amplify-authenticator] [data-amplify-label] {
+  color: #545b64 !important; /* Cloudscape label color */
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  margin-bottom: 4px !important;
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif !important;
+}
+
+/* Input field styling */
+[data-amplify-authenticator] [data-amplify-input] {
+  border-radius: 4px !important;
+  border: 1px solid #7d8998 !important;
+  padding: 8px 12px !important;
+  color: #16191f !important;
+  height: 36px !important;
+  font-size: 14px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-amplify-authenticator] [data-amplify-input]:focus {
+  border-color: #0972d3 !important;
+  box-shadow: 0 0 0 2px rgba(9, 114, 211, 0.25) !important;
+  outline: none !important;
+}
+
+/* Sign in button styling */
+[data-amplify-authenticator] [data-amplify-button="submit"] {
+  height: 40px !important;
+  margin-top: 24px !important;
+  font-weight: 500 !important;
+  background-color: #0972d3 !important;
+  border-color: #0972d3 !important;
+  border-radius: 4px !important;
+  color: white !important;
+  font-size: 14px !important;
+  width: 100% !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  transition: all 0.2s ease !important;
+}
+
+[data-amplify-authenticator] [data-amplify-button="submit"]:hover {
+  background-color: #033160 !important;
+  border-color: #033160 !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Footer and links styling */
+[data-amplify-footer] {
+  padding-top: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  align-items: center !important;
+}
+
+[data-amplify-authenticator] [data-amplify-link] {
+  color: #0972d3 !important;
+  text-decoration: none !important;
+  font-weight: normal !important;
+  font-size: 14px !important;
+  font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif !important;
+  transition: color 0.2s ease !important;
+}
+
+[data-amplify-authenticator] [data-amplify-link]:hover {
+  text-decoration: underline !important;
+  color: #033160 !important;
+}
+
+/* Password field styling */
+[data-amplify-passwordfield] {
+  position: relative !important;
+}
+
+[data-amplify-passwordfield] button {
+  background-color: transparent !important;
+  border: none !important;
+  position: absolute !important;
+  right: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin-top: 10px !important;
+  color: #5f6b7a !important;
+  transition: color 0.2s ease !important;
+}
+
+[data-amplify-passwordfield] button:hover {
+  background-color: transparent !important;
+  color: #0972d3 !important;
+}
+
+/* Tab styling - hiding since we only have a single tab now */
+[data-amplify-tabs] {
+  display: none !important; /* Hide tabs completely when only Sign In is available */
+}
+
+/* Keep original styling for when tabs might be visible */
+[data-amplify-tabs-item] {
+  color: #5f6b7a !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  padding: 12px 16px !important;
+  transition: all 0.2s ease !important;
+  border-bottom-width: 2px !important;
+}
+
+[data-amplify-tabs-item][data-active="true"] {
+  color: #0972d3 !important;
+  border-color: #0972d3 !important;
+}
+
+[data-amplify-tabs-item]:hover {
+  color: #033160 !important;
+}
+
+/* Alert messages */
+[data-amplify-alert] {
+  border-radius: 4px !important;
+  padding: 12px !important;
+  margin-bottom: 20px !important;
+  font-size: 14px !important;
+  color: #16191f !important;
+  background-color: #f1faff !important;
+  border: 1px solid #0972d3 !important;
+  border-left-width: 4px !important;
+}
+
+/* Background style moved to main auth-container definition */
+
+/* Create Account tab styling */
+[data-amplify-tabs][data-variation="primary"] {
+  border-bottom: 1px solid #e9ebed !important;
+}
+
+/* Improving the hover and focus states for better UX */
+[data-amplify-authenticator] [data-amplify-input]:hover {
+  border-color: #0972d3 !important;
+}
+
+/* Space between form elements */
+[data-amplify-authenticator] [data-amplify-field] {
+  margin-bottom: 16px !important;
+}
+
+/* Better Error Message Styling */
+[data-amplify-error] {
+  color: #d91515 !important;
+  font-size: 12px !important;
+  margin-top: 4px !important;
+}

@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: agents-tools-api
+    ports:
+      - "8006:8006"
+    environment:
+      # AWS Configuration (LocalStack)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_REGION=${AWS_REGION}
+      - LOCALSTACK_ENDPOINT=${AWS_ENDPOINT_URL}
+      - USE_LOCALSTACK=true
+      
+      # Infrastructure Resources
+      - S3_BUCKET=${ETL_BUCKET_NAME}
+      - SCHEMA_BUCKET=${SCHEMA_BUCKET}
+      - DYNAMODB_TABLE=${CODE_GEN_TABLE}
+      - DYNAMODB_MIGRATIONS_TABLE=${MIGRATION_TABLE}
+      - EXECUTION_METADATA_TABLE=${EXECUTION_METADATA_TABLE}
+      - SOURCE_DATA_TABLE=${SOURCE_DATA_TABLE}
+      
+      # Model Configuration
+      - STRANDS_MODEL_ID=${STRANDS_MODEL_ID}
+      - STRANDS_REGION=${STRANDS_REGION}
+      - STRANDS_MAX_TOKENS=${STRANDS_MAX_TOKENS}
+      
+      # Service Configuration
+      - API_PORT=8006
+      - ORCHESTRATOR_PORT=8010
+      - ORCHESTRATOR_ENDPOINT=http://orchestrator:8010
+    networks:
+      - etl-network
+    depends_on:
+      - orchestrator
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+    container_name: agents-tools-orchestrator
+    ports:
+      - "8010:8010"
+    environment:
+      # AWS Configuration (LocalStack)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION}
+      - AWS_REGION=${AWS_REGION}
+      - LOCALSTACK_ENDPOINT=${AWS_ENDPOINT_URL}
+      - USE_LOCALSTACK=true
+      
+      # Infrastructure Resources
+      - S3_BUCKET=${ETL_BUCKET_NAME}
+      - SCHEMA_BUCKET=${SCHEMA_BUCKET}
+      - DYNAMODB_TABLE=${CODE_GEN_TABLE}
+      - DYNAMODB_MIGRATIONS_TABLE=${MIGRATION_TABLE}
+      - EXECUTION_METADATA_TABLE=${EXECUTION_METADATA_TABLE}
+      - SOURCE_DATA_TABLE=${SOURCE_DATA_TABLE}
+      
+      # Model Configuration
+      - STRANDS_MODEL_ID=${STRANDS_MODEL_ID}
+      - STRANDS_REGION=${STRANDS_REGION}
+      - STRANDS_MAX_TOKENS=${STRANDS_MAX_TOKENS}
+      
+      # Service Configuration
+      - ORCHESTRATOR_PORT=8010
+    networks:
+      - etl-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  etl-network:
+    name: etl-network
+    external: true
