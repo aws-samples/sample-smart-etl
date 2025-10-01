@@ -21,10 +21,6 @@ COPY ai-assistant/ ./ai-assistant/
 # Set Python path to include the current directory
 ENV PYTHONPATH=/app
 
-# Create a non-root user to run the application
-RUN useradd -m appuser
-USER appuser
-
 # Expose port
 EXPOSE 8012
 

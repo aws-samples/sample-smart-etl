@@ -27,10 +27,6 @@ ENV PYTHONPATH=/app
 RUN mkdir -p /tmp/executions
 RUN chmod 755 /tmp/executions
 
-# Create a non-root user to run the application
-RUN useradd -m appuser
-USER appuser
-
 # Expose port
 EXPOSE 8011
 
