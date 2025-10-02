@@ -1,6 +1,6 @@
 # ANZ AWS Prototyping Smart ETL - GenAI ETL Assisted and Tranformation Code Generation
 
-A comprehensive ETL (Extract, Transform, Load) code generation solution that uses generative AI to aid in data mappings and to automatically create pandas-based data transformation code. The system includes a modern React frontend, multiple microservices, and supports both local development with LocalStack and AWS cloud deployment.
+A comprehensive ETL (Extract, Transform, Load) code generation sample that uses generative AI to aid in data mappings and to automatically create pandas-based data transformation code. The system includes a modern React frontend, multiple microservices, and supports both local development with the use of LocalStack as well as AWS cloud deployment via CDK.
 
 ## 📋 Prerequisites
 
@@ -9,6 +9,17 @@ A comprehensive ETL (Extract, Transform, Load) code generation solution that use
 - AWS CLI configured with credentials
 - TypeScript
 - Git
+
+## Database (ETL - LOAD)
+
+This project uses a demonstratable Amazon RDS (MariaDB) for an example of integrating the Load of ETL to an RDBMS. As charges for RDS are always incurring charges for the EC2 underlying instances being used the creation of this sample database has been commented out
+within the **_cdk/lib/load-stack.ts_** CDK Stack (uncomment where specified if you wish to include it). Without the deployed database the "Load" to database functionality of the sample will not function fully (as there is not database to load to).
+
+Note: you will still be able to download the transformed data as .csv's or preview the transformed data.
+
+## Bedrock Model Access and Token configurations
+
+Ensure the AWS account you are deploying to has access to the model and client region configured in **_(cdk/common/constants.ts)_**. See this configuration file for Bedrock Model configuration options.
 
 ## 🚀 Quick Start
 
@@ -330,6 +341,7 @@ docker system prune -f
 
 - **Design Documents**: See `design/` directory for architecture details
 - **LocalStack Configuration**: See `localstack/init-aws.sh` for resource setup
+- **Working Example**: See `examples/basic/` directory for a walkthrough example
 
 ## 🤝 Development Workflow
 

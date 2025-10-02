@@ -298,6 +298,11 @@ export class LoadStack extends cdk.Stack {
     // Add consolidated Glue role permissions
     this.addGluePermissions(glueRole, props.etlBucket, cloudWatchLogsKey);
 
+    /* ----------------------------------------------------------------------------- 
+        Uncomment out the following RDS database creation if you wish to use the sample MariaDB 
+        integration for a load integration example 
+    ----------------------------------------------------------------------------- */
+    /*
     const database = new rds.DatabaseInstance(this, "MariaDBInstance", {
       engine: rds.DatabaseInstanceEngine.mariaDb({
         version: rds.MariaDbEngineVersion.VER_10_6,
@@ -321,6 +326,7 @@ export class LoadStack extends cdk.Stack {
       deleteAutomatedBackups: true,
       removalPolicy: cdk.RemovalPolicy.DESTROY,
     });
+    */
 
     databaseSecret.grantRead(glueRole);
 
@@ -419,8 +425,8 @@ export class LoadStack extends cdk.Stack {
       { id: "S3CsvPath", value: `s3://${props.etlBucket.bucketName}` },
       { id: "GlueScriptLocation", value: glueScriptAsset.s3ObjectUrl },
       { id: "GlueJobName", value: etlJob.ref },
-      { id: "DatabaseEndpoint", value: database.dbInstanceEndpointAddress },
-      { id: "DatabasePort", value: database.dbInstanceEndpointPort },
+      // { id: "DatabaseEndpoint", value: database.dbInstanceEndpointAddress },
+      // { id: "DatabasePort", value: database.dbInstanceEndpointPort },
       { id: "DatabaseSecretName", value: databaseSecret.secretName },
       { id: "DatabaseSecretArn", value: databaseSecret.secretArn },
       { id: "DatabaseName", value: "SmartetlProtoDatabase" },
