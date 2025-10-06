@@ -31,6 +31,7 @@ const ALLOWED_IP_V6_ADDRESS_RANGES: string[] = [
 const stage = process.env.CDK_STAGE || "dev";
 const region = process.env.CDK_DEFAULT_REGION || "ap-southeast-2";
 const app = new App();
+
 const namePrefix = CDK_CONSTRUCT_NAME_PREFIX;
 
 console.log(
@@ -62,6 +63,7 @@ const baseStack = new BaseStack(app, `${namePrefix}BaseStack`, {
   env: {
     region: region,
   },
+  description: "SmartETL Prototype Base Stack (uksb-g2y3lyca8e)",
 });
 
 const schemaDefinitionStack = new SchemaDefinitionStack(
