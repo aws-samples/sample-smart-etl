@@ -273,10 +273,10 @@ async def analyze_file(file_id: str, request: Request):
                 "columns": [],
                 "sample_data": rows[:10],  # First 10 rows for preview
                 "data_quality": {
-                    "completeness": 100.0,
-                    "consistency": 100.0,
-                    "accuracy": 100.0,
-                    "overall_score": 100.0
+                    "completeness": 0.0,  # Will be calculated
+                    "consistency": 0.0,   # Will be calculated
+                    "accuracy": 0.0,      # Will be calculated
+                    "overall_score": 0.0  # Will be calculated
                 }
             }
         }
@@ -316,6 +316,35 @@ async def analyze_file(file_id: str, request: Request):
         
         analysis_result["analysis"]["columns"] = valid_columns
         analysis_result["analysis"]["column_count"] = len(valid_columns)
+        
+        # Calculate actual data quality metrics
+        total_cells = len(rows) * len(valid_columns) if valid_columns else 0
+        total_null_cells = sum(col['null_count'] for col in valid_columns)
+        
+        # Completeness: percentage of non-null values
+        completeness = ((total_cells - total_null_cells) / total_cells * 100) if total_cells > 0 else 0
+        
+        # Consistency: based on data type consistency (simplified)
+        consistency_score = 100.0  # Start with perfect score
+        for col in valid_columns:
+            if col['data_type'] == 'number':
+                # Check if numeric columns have reasonable consistency
+                non_null_count = len(rows) - col['null_count']
+                if non_null_count > 0 and col['unique_count'] / non_null_count < 0.1:
+                    consistency_score -= 10  # Penalize low uniqueness in numeric data
+        
+        # Accuracy: based on data format issues (simplified)
+        accuracy = max(80.0, 100.0 - (total_null_cells / max(total_cells, 1) * 20))
+        
+        # Overall score: weighted average
+        overall_score = (completeness * 0.4 + consistency_score * 0.3 + accuracy * 0.3)
+        
+        analysis_result["analysis"]["data_quality"] = {
+            "completeness": round(completeness, 1),
+            "consistency": round(consistency_score, 1),
+            "accuracy": round(accuracy, 1),
+            "overall_score": round(overall_score, 1)
+        }
         
         # Store analysis in S3
         analysis_filename = f"analysis_{file_id}_{file_item['file_name']}.json"
