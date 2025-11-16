@@ -16,7 +16,7 @@
     "aws-amplify": "^6.15.3",
     "dagre": "^0.8.5",
     "file-saver": "^2.0.5",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.1.1",
     "papaparse": "^5.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
